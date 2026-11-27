@@ -1,0 +1,273 @@
+:root {
+  --hb-navy: #172B4D;
+  --hb-navy-hover: #243E6B;
+  --hb-amber: #E9A03B;
+  --hb-amber-hover: #D48A25;
+  --hb-amber-text: #9A5B06;
+  --hb-pastel: #E2EBFF;
+  --hb-canvas: #F8FAFC;
+  --hb-surface: #FFFFFF;
+  --hb-media-bg: #F2F5F9;
+  --hb-border: #DDE4EE;
+  --hb-border-subtle: #EEF2F7;
+  --hb-ink: #172B4D;
+  --hb-ink-secondary: #475569;
+  --hb-ink-muted: #64748B;
+  --hb-on-navy: #FFFFFF;
+  --hb-on-navy-muted: #CBD5E1;
+  --hb-radius-sm: 8px;
+  --hb-radius-md: 12px;
+  --hb-radius-lg: 16px;
+  --hb-font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--hb-canvas);
+  color: var(--hb-ink);
+  font-family: var(--hb-font-sans);
+}
+
+/* Navbar HobbyBox */
+.hb-navbar {
+  background-color: var(--hb-navy);
+  min-height: 64px;
+}
+
+.hb-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--hb-on-navy);
+  text-decoration: none;
+}
+
+.hb-brand:hover,
+.hb-brand:focus-visible {
+  color: var(--hb-on-navy);
+}
+
+.hb-brand-accent {
+  color: var(--hb-amber);
+}
+
+.hb-navbar .nav-link {
+  color: var(--hb-on-navy-muted);
+  font-weight: 500;
+  font-size: 0.94rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--hb-radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.hb-navbar .nav-link:hover,
+.hb-navbar .nav-link:focus-visible,
+.hb-navbar .nav-link.active {
+  color: var(--hb-on-navy);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.hb-cart-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.42rem 0.8rem;
+  border-radius: var(--hb-radius-sm);
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--hb-on-navy);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+.hb-cart-pill:hover,
+.hb-cart-pill:focus-visible {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--hb-on-navy);
+}
+
+.hb-cart-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background-color: var(--hb-amber);
+  color: var(--hb-navy);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Buttons */
+.btn-hb-primary {
+  background-color: var(--hb-amber);
+  border: 1px solid var(--hb-amber);
+  color: var(--hb-navy);
+  font-weight: 700;
+  border-radius: var(--hb-radius-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+.btn-hb-primary:hover,
+.btn-hb-primary:focus-visible {
+  background-color: var(--hb-amber-hover);
+  border-color: var(--hb-amber-hover);
+  color: var(--hb-navy);
+}
+
+.btn-hb-navy {
+  background-color: var(--hb-navy);
+  border: 1px solid var(--hb-navy);
+  color: var(--hb-on-navy);
+  font-weight: 700;
+  border-radius: var(--hb-radius-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-hb-navy:hover,
+.btn-hb-navy:focus-visible {
+  background-color: var(--hb-navy-hover);
+  border-color: var(--hb-navy-hover);
+  color: var(--hb-on-navy);
+}
+
+.btn-hb-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  background-color: var(--hb-surface);
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius-sm);
+  color: var(--hb-ink);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-hb-social:hover,
+.btn-hb-social:focus-visible {
+  background-color: var(--hb-canvas);
+  border-color: #BCC7D8;
+  color: var(--hb-ink);
+}
+
+/* Auth Card */
+.hb-auth-wrap {
+  padding-top: 1.25rem;
+  padding-bottom: 2rem;
+}
+
+.hb-auth-card {
+  background-color: var(--hb-surface);
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius-md);
+  overflow: hidden;
+}
+
+.hb-auth-header {
+  background-color: var(--hb-navy);
+  color: var(--hb-on-navy);
+  padding: 1.5rem 1.75rem;
+}
+
+.hb-auth-header h1 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.35rem;
+}
+
+.hb-auth-header p {
+  font-size: 0.9rem;
+  color: var(--hb-on-navy-muted);
+  margin-bottom: 0;
+}
+
+.hb-auth-body {
+  padding: 1.75rem;
+}
+
+.hb-form-label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--hb-ink);
+  margin-bottom: 0.4rem;
+}
+
+.hb-input.form-control {
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius-sm);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  color: var(--hb-ink);
+}
+
+.hb-input.form-control:focus {
+  border-color: var(--hb-navy);
+  box-shadow: 0 0 0 3px rgba(23, 43, 77, 0.14);
+}
+
+.hb-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--hb-ink-muted);
+  font-size: 0.84rem;
+  margin: 1.35rem 0 1rem;
+}
+
+.hb-divider::before,
+.hb-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--hb-border);
+}
+
+.hb-demo-note {
+  background-color: var(--hb-pastel);
+  color: var(--hb-navy);
+  border-radius: var(--hb-radius-sm);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.hb-link-accent {
+  color: var(--hb-amber-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hb-link-accent:hover,
+.hb-link-accent:focus-visible {
+  color: var(--hb-navy);
+  text-decoration: underline;
+}
+
+/* Focus ring accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--hb-amber);
+  outline-offset: 2px;
+}
+
+/* Footer */
+.hb-footer {
+  background-color: var(--hb-navy);
+  color: var(--hb-on-navy-muted);
+  font-size: 0.88rem;
+}

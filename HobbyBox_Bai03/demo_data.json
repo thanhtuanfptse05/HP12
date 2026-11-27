@@ -1,0 +1,202 @@
+[
+{
+  "model": "store.category",
+  "pk": 1,
+  "fields": {
+    "name": "Robot và lắp ráp",
+    "slug": "robot-va-lap-rap"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 2,
+  "fields": {
+    "name": "Khám phá khoa học",
+    "slug": "kham-pha-khoa-hoc"
+  }
+},
+{
+  "model": "store.category",
+  "pk": 3,
+  "fields": {
+    "name": "Thủ công sáng tạo",
+    "slug": "thu-cong-sang-tao"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "Robot lắp ráp MiniBot",
+    "slug": "robot-lap-rap-minibot",
+    "image": "products/2026/11/26/product-minibot.jpg",
+    "description": "Bộ robot hai bánh tự lắp ráp dành cho học sinh mới làm quen với cơ khí và cảm biến siêu âm. Sản phẩm đi kèm khung thân chắc chắn, bánh xe bám tốt và tài liệu hướng dẫn lắp ráp từng bước bằng tiếng Việt. Giúp rèn luyện tư duy logic và kỹ năng thực hành STEM ngay tại nhà.",
+    "price": "249000.00",
+    "stock": 20,
+    "available": true,
+    "created": "2026-11-26T14:32:30.087Z",
+    "updated": "2026-11-26T14:32:30.088Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 2,
+  "fields": {
+    "category": 1,
+    "name": "Xe năng lượng mặt trời",
+    "slug": "xe-nang-luong-mat-troi",
+    "image": "products/2026/11/26/product-solar-car.jpg",
+    "description": "Mô hình xe tự hành sử dụng tấm pin năng lượng mặt trời chuyển hóa ánh sáng thành chuyển động cơ học. Học sinh tự tay lắp ráp trục truyền động bánh răng và quan sát tốc độ xe chạy dưới nắng tự nhiên. Bài học trực quan sinh động về năng lượng tái tạo và bảo vệ môi trường.",
+    "price": "199000.00",
+    "stock": 15,
+    "available": true,
+    "created": "2026-11-26T14:32:30.092Z",
+    "updated": "2026-11-26T14:32:30.092Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "name": "Cánh tay robot cơ học",
+    "slug": "canh-tay-robot-co-hoc",
+    "image": "products/2026/11/26/product-robot-arm.jpg",
+    "description": "Bộ lắp ráp cánh tay robot nhiều khớp nối giúp mô phỏng nguyên lý đòn bẩy và truyền động bánh răng trong công nghiệp. Các chi tiết gỗ cắt laser chuẩn xác, dễ dàng lắp ghép không cần keo dán. Rất phù hợp cho dự án khoa học kỹ thuật ở trường hoặc câu lạc bộ STEM.",
+    "price": "329000.00",
+    "stock": 10,
+    "available": true,
+    "created": "2026-11-26T14:32:30.096Z",
+    "updated": "2026-11-26T14:32:30.096Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 4,
+  "fields": {
+    "category": 2,
+    "name": "Bộ thí nghiệm tinh thể",
+    "slug": "bo-thi-nghiem-tinh-the",
+    "image": "products/2026/11/26/product-crystal-kit.jpg",
+    "description": "Bộ dụng cụ nuôi tinh thể màu sắc an toàn giúp học sinh quan sát quá trình kết tinh tự nhiên trong vài ngày. Bao gồm cốc thủy tinh chịu nhiệt, que khuấy, kính lúp quan sát và hướng dẫn pha dung dịch chuẩn xác. Khơi gợi niềm yêu thích hóa học và tinh thần ghi chép khoa học.",
+    "price": "189000.00",
+    "stock": 18,
+    "available": true,
+    "created": "2026-11-26T14:32:30.103Z",
+    "updated": "2026-11-26T14:32:30.103Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 5,
+  "fields": {
+    "category": 2,
+    "name": "Mô hình hệ Mặt Trời",
+    "slug": "mo-hinh-he-mat-troi",
+    "image": "products/2026/11/26/product-solar-system.jpg",
+    "description": "Mô hình trực quan tái hiện Mặt Trời cùng tám hành tinh xoay quanh quỹ đạo với màu sắc và kích thước phân biệt rõ nét. Học sinh dễ dàng ghi nhớ thứ tự, đặc điểm của từng hành tinh trong hệ Mặt Trời qua việc tự lắp ghép các trục quay. Phù hợp để trưng bày bàn học và làm giáo cụ môn Khoa học.",
+    "price": "159000.00",
+    "stock": 12,
+    "available": true,
+    "created": "2026-11-26T14:32:30.109Z",
+    "updated": "2026-11-26T14:32:30.109Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 6,
+  "fields": {
+    "category": 2,
+    "name": "Bộ khám phá từ trường",
+    "slug": "bo-kham-pha-tu-truong",
+    "image": "products/2026/11/26/product-magnetism.jpg",
+    "description": "Bộ thí nghiệm vật lý gồm nam châm chữ U, nam châm thanh hai cực, la bàn bỏ túi và khay mạt sắt quan sát đường sức từ. Học sinh được tự tay kiểm chứng lực hút, lực đẩy và cách xác định phương hướng bằng từ trường Trái Đất. Thiết kế gọn nhẹ, an toàn cho các buổi thực hành trên lớp.",
+    "price": "139000.00",
+    "stock": 25,
+    "available": true,
+    "created": "2026-11-26T14:32:30.114Z",
+    "updated": "2026-11-26T14:32:30.114Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 7,
+  "fields": {
+    "category": 3,
+    "name": "Mô hình gỗ 3D",
+    "slug": "mo-hinh-go-3d",
+    "image": "products/2026/11/26/product-wood-3d.jpg",
+    "description": "Bộ ghép hình cối xay gió truyền động bánh răng bằng gỗ ép tự nhiên cắt laser sắc nét. Các mảnh ghép khớp khít giúp rèn luyện tính kiên nhẫn, khả năng quan sát không gian ba chiều và sự khéo léo của đôi tay. Sản phẩm hoàn thiện có thể quay cánh quạt bằng tay quay cơ học.",
+    "price": "129000.00",
+    "stock": 30,
+    "available": true,
+    "created": "2026-11-26T14:32:30.119Z",
+    "updated": "2026-11-26T14:32:30.119Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 8,
+  "fields": {
+    "category": 3,
+    "name": "Bộ tô tượng sáng tạo",
+    "slug": "bo-to-tuong-sang-tao",
+    "image": "products/2026/11/26/product-painting.jpg",
+    "description": "Bộ tô tượng phi hành gia bằng thạch cao mịn đi kèm bảng pha màu gỗ, màu acrylic an toàn và hai cọ vẽ nhiều kích thước. Học sinh tự do phối màu theo trí tưởng tượng để tạo nên tác phẩm trang trí góc học tập riêng. Hoạt động thủ công thư giãn, giúp phát triển cảm thụ mỹ thuật.",
+    "price": "89000.00",
+    "stock": 40,
+    "available": true,
+    "created": "2026-11-26T14:32:30.123Z",
+    "updated": "2026-11-26T14:32:30.123Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 9,
+  "fields": {
+    "category": 3,
+    "name": "Bộ làm vòng tay DIY",
+    "slug": "bo-lam-vong-tay-diy",
+    "image": "products/2026/11/26/product-bracelet.jpg",
+    "description": "Hộp dụng cụ làm vòng tay thủ công gồm khay gỗ chia ngăn gọn gàng với hạt gỗ tự nhiên, hạt màu pastel và dây tết bền chắc. Đi kèm hướng dẫn nhiều kiểu thắt nút đơn giản để học sinh tự làm quà tặng bạn bè và người thân. Rèn luyện sự tỉ mỉ và óc thẩm mỹ trong từng họa tiết.",
+    "price": "99000.00",
+    "stock": 22,
+    "available": true,
+    "created": "2026-11-26T14:32:30.127Z",
+    "updated": "2026-11-26T14:32:30.127Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 10,
+  "fields": {
+    "category": 2,
+    "name": "Bộ thí nghiệm mạch điện cơ bản",
+    "slug": "bo-thi-nghiem-mach-dien-co-ban",
+    "image": "",
+    "description": "Bộ thực hành lắp mạch điện nối tiếp và song song dành cho học sinh tìm hiểu nguyên lý dòng điện một chiều. Sản phẩm đang cập nhật hình ảnh chụp mới từ kho hàng HobbyBox.",
+    "price": "145000.00",
+    "stock": 8,
+    "available": true,
+    "created": "2026-11-26T14:32:30.131Z",
+    "updated": "2026-11-26T14:32:30.131Z"
+  }
+},
+{
+  "model": "store.product",
+  "pk": 11,
+  "fields": {
+    "category": 1,
+    "name": "Bộ lắp ráp cầu gỗ tạm ngưng",
+    "slug": "bo-lap-rap-cau-go-tam-ngung",
+    "image": "",
+    "description": "Phiên bản thử nghiệm mô hình cầu kết cấu tạm ngưng kinh doanh để nâng cấp bộ linh kiện mới.",
+    "price": "215000.00",
+    "stock": 0,
+    "available": false,
+    "created": "2026-11-26T14:32:30.136Z",
+    "updated": "2026-11-26T14:32:30.136Z"
+  }
+}
+]

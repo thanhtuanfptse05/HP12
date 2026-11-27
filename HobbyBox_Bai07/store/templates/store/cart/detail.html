@@ -1,0 +1,36 @@
+{% extends "store/base.html" %}
+
+{% block title %}Giỏ hàng của bạn – HobbyBox{% endblock %}
+
+{% block content %}
+<nav aria-label="Đường dẫn trang" class="mb-3">
+    <ol class="breadcrumb hb-breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'store:product_list' %}">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Giỏ hàng</li>
+    </ol>
+</nav>
+
+<section class="hb-detail-card">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h1 class="hb-section-title mb-0">Giỏ hàng của bạn</h1>
+        <span class="hb-stock-pill">Lưu trữ trong Session (Bài 6)</span>
+    </div>
+
+    {% if cart.cart %}
+        <div class="alert alert-success small mb-3" role="status">
+            Sản phẩm đã được lưu vào giỏ hàng trong <code>request.session</code>. Bảng hiển thị chi tiết, nút cập nhật/xóa và tổng tiền sẽ được hoàn thiện ở Bài 7–8.
+        </div>
+
+        <div class="p-3 rounded-3 bg-light border mb-4">
+            <div class="small fw-semibold text-secondary mb-2">Dữ liệu giỏ hàng hiện tại trong Session:</div>
+            <pre class="mb-0 small"><code>{{ cart.cart }}</code></pre>
+        </div>
+    {% else %}
+        <div class="alert alert-info mb-4" role="status">
+            Giỏ hàng trong phiên làm việc hiện đang trống. Hãy chọn một sản phẩm bất kỳ và nhấn <strong>Thêm vào giỏ hàng</strong>.
+        </div>
+    {% endif %}
+
+    <a href="{% url 'store:product_list' %}" class="btn btn-hb-navy px-4">Tiếp tục mua sắm</a>
+</section>
+{% endblock %}

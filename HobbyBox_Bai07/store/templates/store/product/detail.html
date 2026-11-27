@@ -1,0 +1,120 @@
+{% extends "store/base.html" %}
+{% load static store_extras %}
+
+{% block title %}{{ product.name }} – HobbyBox{% endblock %}
+
+{% block content %}
+<nav aria-label="Đường dẫn trang" class="mb-3">
+    <ol class="breadcrumb hb-breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="{% url 'store:product_list' %}">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<section class="hb-detail-card mb-5">
+    <div class="row g-4 g-lg-5 align-items-start">
+        <!-- Cột trái: Hình ảnh sản phẩm kích thước lớn -->
+        <div class="col-lg-6">
+            <div class="hb-detail-media">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="hb-detail-img" alt="{{ product.name }}">
+                {% else %}
+                    <img src="{% static 'images/no_image.png' %}" class="hb-detail-img" alt="Chưa có ảnh cho {{ product.name }}">
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Cột phải: Thông tin chi tiết & Form chọn số lượng -->
+        <div class="col-lg-6">
+            <div class="mb-2">
+                <a href="{{ product.category.get_absolute_url }}" class="hb-category-badge">
+                    {{ product.category.name }}
+                </a>
+            </div>
+
+            <h1 class="hb-detail-title mb-3">{{ product.name }}</h1>
+
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                <span class="hb-detail-price">{{ product.price|vnd }}</span>
+                {% if product.stock > 0 %}
+                    <span class="hb-status-badge hb-status-in">Còn hàng · {{ product.stock }} sản phẩm</span>
+                {% else %}
+                    <span class="hb-status-badge hb-status-out">Hết hàng</span>
+                {% endif %}
+            </div>
+
+            <div class="hb-detail-desc mb-4">
+                {% if product.description %}
+                    {{ product.description|linebreaks }}
+                {% else %}
+                    <p class="text-secondary">Thông tin mô tả chi tiết đang được cập nhật.</p>
+                {% endif %}
+            </div>
+
+            <hr class="border-secondary-subtle my-4">
+
+            <form action="{% url 'store:cart_add' product.id %}" method="post" class="hb-qty-form">
+                {% csrf_token %}
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="{{ cart_product_form.quantity.id_for_label }}" class="fw-bold mb-0">Số lượng:</label>
+                        {% if product.stock > 0 %}
+                            {{ cart_product_form.quantity }}
+                        {% else %}
+                            <input type="number" class="form-control hb-qty-input" value="0" disabled>
+                        {% endif %}
+                    </div>
+                    {{ cart_product_form.update }}
+                    <button type="submit"
+                            class="btn btn-hb-primary px-4 py-2"
+                            {% if product.stock == 0 %}disabled{% endif %}>
+                        Thêm vào giỏ hàng
+                    </button>
+                </div>
+                {% if product.stock == 0 %}
+                <p class="small text-danger mt-2 mb-0">
+                    Sản phẩm hiện đang tạm hết hàng nên chưa thể thêm vào giỏ.
+                </p>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Sản phẩm liên quan cùng danh mục (tối đa 4 sản phẩm, loại trừ sản phẩm đang xem) -->
+{% if related_products %}
+<section aria-labelledby="related-heading">
+    <div class="d-flex justify-content-between align-items-baseline mb-3">
+        <h2 id="related-heading" class="hb-section-title mb-0">Sản phẩm liên quan</h2>
+        <a href="{{ product.category.get_absolute_url }}" class="hb-detail-link">Xem thêm trong {{ product.category.name }} →</a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        {% for p in related_products %}
+        <div class="col">
+            <article class="card hb-product-card h-100">
+                <a href="{{ p.get_absolute_url }}" class="hb-product-thumb">
+                    {% if p.image %}
+                        <img src="{{ p.image.url }}" alt="{{ p.name }}">
+                    {% else %}
+                        <img src="{% static 'images/no_image.png' %}" alt="Chưa có ảnh cho {{ p.name }}">
+                    {% endif %}
+                </a>
+                <div class="card-body hb-product-body d-flex flex-column">
+                    <div class="hb-product-cat">{{ p.category.name }}</div>
+                    <h3 class="hb-product-title">
+                        <a href="{{ p.get_absolute_url }}">{{ p.name }}</a>
+                    </h3>
+                    <div class="hb-product-meta mt-auto pt-2 d-flex justify-content-between align-items-center">
+                        <span class="hb-product-price">{{ p.price|vnd }}</span>
+                        <a href="{{ p.get_absolute_url }}" class="hb-detail-link">Chi tiết</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

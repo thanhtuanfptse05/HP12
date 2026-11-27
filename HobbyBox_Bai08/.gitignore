@@ -1,0 +1,18 @@
+# Môi trường ảo Python
+venv/
+.venv/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Cơ sở dữ liệu phát triển cục bộ (Bài 1 chưa nhập dữ liệu mẫu)
+db.sqlite3
+db.sqlite3-journal
+
+# Hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

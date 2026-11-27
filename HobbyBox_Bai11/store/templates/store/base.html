@@ -1,0 +1,105 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="vi" class="h-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HobbyBox – Khám phá, Sáng tạo, Học hỏi{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+</head>
+<body class="d-flex flex-column h-100">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark hb-navbar py-2" aria-label="Điều hướng chính">
+            <div class="container">
+                <a class="navbar-brand hb-brand" href="{% url 'store:product_list' %}" aria-label="Trang chủ HobbyBox">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                        <rect width="28" height="28" rx="7" fill="#E9A03B"/>
+                        <path d="M14 5.5L21 9.5V18.5L14 22.5L7 18.5V9.5L14 5.5Z" stroke="#172B4D" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M14 14L21 9.5M14 14L7 9.5M14 14V22.5" stroke="#172B4D" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Hobby<span class="hb-brand-accent">Box</span></span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#hobbyboxNavbar"
+                        aria-controls="hobbyboxNavbar" aria-expanded="false" aria-label="Mở menu điều hướng">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="hobbyboxNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-1">
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'product_list' %}active{% endif %}"
+                               href="{% url 'store:product_list' %}">Trang chủ</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'store:product_list' %}#catalog">Sản phẩm</a>
+                        </li>
+                    </ul>
+
+                    <ul class="navbar-nav align-items-lg-center gap-2">
+                        <li class="nav-item">
+                            <a href="{% url 'store:cart_detail' %}" class="hb-cart-pill" title="Xem giỏ hàng">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                                </svg>
+                                <span>Giỏ hàng</span>
+                                <span class="hb-cart-badge">{{ cart|length }}</span>
+                            </a>
+                        </li>
+                        {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle fw-semibold text-white" href="#" id="navbarUserMenu"
+                               role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Chào, {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarUserMenu">
+                                <li><a class="dropdown-item" href="{% url 'store:order_history' %}">Lịch sử đơn hàng</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="{% url 'store:logout' %}">Đăng xuất</a></li>
+                            </ul>
+                        </li>
+                        {% else %}
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}"
+                               href="{% url 'store:login' %}">Đăng nhập</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-hb-primary btn-sm px-3 py-2" href="{% url 'store:register' %}">Đăng ký</a>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-shrink-0">
+        <div class="container my-4">
+            {% if messages %}
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="hb-footer mt-auto py-3">
+        <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 text-center text-md-start">
+            <div class="d-flex align-items-center gap-2 text-white fw-semibold">
+                <span>HobbyBox</span>
+                <span class="text-white-50 fw-normal">· Khám phá – Sáng tạo – Học hỏi</span>
+            </div>
+            <div>Liên hệ mẫu: hello@hobbybox.example · Quận Cầu Giấy, Hà Nội</div>
+            <div>© {% now "Y" %} HobbyBox</div>
+        </div>
+    </footer>
+
+    <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>
