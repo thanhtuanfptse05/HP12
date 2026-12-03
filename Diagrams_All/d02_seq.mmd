@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor K as 👦 Trình duyệt
+  participant U as hobbybox/urls.py → store/urls.py
+  participant V as views.py (Bài 2)
+  participant T as auth/login.html & register.html
+  K->>U: GET / (Trang chủ tạm ở Bài 2)
+  U-->>K: HTTP 302 Redirect → /login/ (RedirectView)
+  K->>U: GET /login/
+  U->>V: Khớp path('login/') → login_view()
+  V->>T: render(request, 'store/auth/login.html')
+  T-->>K: Trả giao diện Đăng nhập (200 OK)
+  K->>U: POST /login/ (gửi form + csrf_token)
+  U->>V: login_view() nhận POST
+  V->>T: Trả lại trang kèm demo_notice=True (Bài 2 chưa lưu DB)
+  Note over K,T: Nút Google/Facebook ở Bài 2 chỉ mang tính minh họa giao diện

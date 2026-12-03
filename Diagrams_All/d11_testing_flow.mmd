@@ -1,0 +1,14 @@
+flowchart TD
+    classDef test fill:#e0f2f1,stroke:#00796b,stroke-width:2px;
+    classDef fix fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef ok fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    Start["🚀 Bắt đầu Kiểm thử Toàn khóa HobbyBox (Bài 11)"] --> T1["1. Danh mục, Chi tiết, Ảnh dự phòng no_image.png & Lỗi 404"]:::test
+    T1 --> T2["2. Đăng ký, Đăng nhập sai/đúng, Đăng xuất & Navbar động"]:::test
+    T2 --> T3["3. Giỏ hàng Session: Thêm, Cập nhật số lượng, Xóa & Badge"]:::test
+    T3 --> T4["4. Đặt hàng (POST), Xóa giỏ hàng, /orders/ & Admin duyệt Paid"]:::test
+    T4 --> T5["5. Kiểm tra collectstatic, WhiteNoise & DJANGO_DEBUG=False"]:::test
+    T1 & T2 & T3 & T4 & T5 --> Audit{"Phát hiện lỗi?"}
+    Audit -->|"Có lỗi"| Fix["Sửa code, chạy lại check & manage.py test"]:::fix
+    Fix --> Start
+    Audit -->|"Đạt 100%"| Done["✅ Sẵn sàng đóng gói & thuyết trình cuối khóa"]:::ok

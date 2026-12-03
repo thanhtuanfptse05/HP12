@@ -1,0 +1,18 @@
+flowchart LR
+    classDef dev fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef prod fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef cfg fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+
+    subgraph DevEnv["MÔI TRƯỜNG PHÁT TRIỂN (Localhost)"]
+        D1["DEBUG = True<br/>Hiện trang lỗi chi tiết"]:::dev
+        D2["python manage.py runserver<br/>Tự phục vụ static/ và media/"]:::dev
+    end
+
+    subgraph ProdPrep["CHUẨN BỊ PRODUCTION (Bài 11)"]
+        P1["DJANGO_DEBUG = False<br/>ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '*']"]:::cfg
+        P2["python manage.py collectstatic<br/>Gom 130 file về STATIC_ROOT (staticfiles/)"]:::cfg
+        P3["WhiteNoiseMiddleware<br/>Phục vụ staticfiles/ nhanh & an toàn"]:::prod
+        P4["requirements.txt + gunicorn<br/>gunicorn hobbybox.wsgi:application (Linux)"]:::prod
+    end
+
+    DevEnv -->|"Đóng gói & Cấu hình bảo mật"| ProdPrep

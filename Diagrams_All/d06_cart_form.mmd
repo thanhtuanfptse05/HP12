@@ -1,0 +1,12 @@
+flowchart TD
+    classDef form fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef guard fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef err fill:#ffebee,stroke:#c62828,stroke-width:2px;
+    classDef ok fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    Req["📨 Request đến /cart/add/1/"] --> Method{"Kiểm tra @require_POST"}:::guard
+    Method -->|"GET trực tiếp"| R405["❌ HTTP 405 Method Not Allowed"]:::err
+    Method -->|"POST + csrf_token"| Form["📝 CartAddProductForm(request.POST)<br/>quantity: min=1, max=20 | update: HiddenInput"]:::form
+    Form --> Valid{"form.is_valid() && stock > 0 ?"}:::guard
+    Valid -->|"Không hợp lệ"| Skip["⚠️ Không lưu vào Session → redirect /cart/"]:::err
+    Valid -->|"Hợp lệ"| Save["✅ cart.add(product, quantity, update)<br/>Ghi vào request.session['cart'] → redirect /cart/"]:::ok

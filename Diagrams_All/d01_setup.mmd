@@ -1,0 +1,8 @@
+flowchart TD
+  A["1️⃣ mkdir HobbyBox_Bai01<br/>cd HobbyBox_Bai01"] --> B["2️⃣ py -3.10 -m venv venv<br/>(tạo môi trường ảo Python 3.10)"]
+  B --> C["3️⃣ Kích hoạt môi trường ảo<br/>.\\venv\\Scripts\\Activate.ps1<br/>→ thấy (venv) đầu dòng"]
+  C --> D["4️⃣ pip install Django==4.2.7 Pillow<br/>pip freeze > requirements.txt"]
+  D --> E["5️⃣ django-admin startproject hobbybox .<br/>(tạo bộ khung dự án & manage.py)"]
+  E --> F["6️⃣ python manage.py startapp store<br/>(tạo ứng dụng cửa hàng HobbyBox)"]
+  F --> G["7️⃣ Đăng ký 'store' trong INSTALLED_APPS<br/>của hobbybox/settings.py"]
+  G --> H["8️⃣ python manage.py runserver<br/>🚀 Mở http://127.0.0.1:8000/"]

@@ -1,0 +1,13 @@
+flowchart TD
+    classDef ui fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef act fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef empty fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    Start["🛒 GET /cart/ → cart_detail(request)"] --> Check{"Giỏ hàng có sản phẩm?"}
+    Check -->|"Không (len = 0)"| EmptyState["Hiển thị hộp 'Giỏ hàng của bạn đang trống'<br/>+ Nút Khám phá sản phẩm ngay"]:::empty
+    Check -->|"Có sản phẩm"| Table["Bảng Giỏ hàng (cart/detail.html)<br/>Ảnh • Tên • update_quantity_form • Đơn giá VNĐ • Thành tiền VNĐ"]:::ui
+    Table -->|"Bấm Cập nhật"| Upd["POST /cart/add/id/ (update=True)<br/>Ghi đè số lượng mới + Alert xanh"]:::act
+    Table -->|"Bấm Xóa"| Rem["GET /cart/remove/id/<br/>Xóa sản phẩm khỏi Session + Alert thông tin"]:::act
+    Upd --> Redir["Cập nhật request.session['cart'] → Redirect 302 /cart/"]
+    Rem --> Redir
+    Redir -.->|"Tải lại trang Giỏ hàng"| Start

@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> KhachVangLai: Truy cập website
+    KhachVangLai --> DangKy: POST /register/ (UserCreationForm)
+    DangKy --> DaDangNhap: Lưu auth_user + tự gọi login()
+    KhachVangLai --> XacThuc: POST /login/ (AuthenticationForm)
+    XacThuc --> KhachVangLai: Sai tài khoản/mật khẩu (alert-danger)
+    XacThuc --> DaDangNhap: authenticate() hợp lệ + login()
+
+    state DaDangNhap {
+        [*] --> ThanhVien: Navbar hiện "Chào, username"
+        ThanhVien --> LichSuDon: Mở /orders/ (@login_required)
+        ThanhVien --> QuanTri: Nếu is_staff = True → vào /admin/
+    }
+
+    DaDangNhap --> [*]: GET /logout/ → logout() xóa phiên đăng nhập

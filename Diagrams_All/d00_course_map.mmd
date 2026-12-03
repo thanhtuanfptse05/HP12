@@ -1,0 +1,18 @@
+flowchart TB
+  subgraph G1["📦 Giai đoạn 1 · Nền móng & Dữ liệu (Bài 1–3)"]
+    direction LR
+    B1["Bài 1<br/>Mockup, ERD & Models"] --> B2["Bài 2<br/>Base HTML & Giao diện Auth"] --> B3["Bài 3<br/>Django Admin & Media"]
+  end
+  subgraph G2["🛍️ Giai đoạn 2 · Trưng bày & Điều hướng (Bài 4–5)"]
+    direction LR
+    B4["Bài 4<br/>Trang chủ ORM & Filter VNĐ"] --> B5["Bài 5<br/>URL động, Lọc & Chi tiết 2 cột"]
+  end
+  subgraph G3["🛒 Giai đoạn 3 · Giỏ hàng & Tài khoản (Bài 6–8)"]
+    direction LR
+    B6["Bài 6<br/>Form & Session Cart tạm"] --> B7["Bài 7<br/>Cart OOP, Context & Auth thật"] --> B8["Bài 8<br/>Bảng Giỏ hàng & Navbar động"]
+  end
+  subgraph G4["💳 Giai đoạn 4 · Thanh toán & Vận hành (Bài 9–11)"]
+    direction LR
+    B9["Bài 9<br/>Order Models & Checkout Form"] --> B10["Bài 10<br/>Lưu đơn, Lịch sử & OrderAdmin"] --> B11["Bài 11<br/>WhiteNoise, Gunicorn & Kiểm thử"]
+  end
+  G1 --> G2 --> G3 --> G4

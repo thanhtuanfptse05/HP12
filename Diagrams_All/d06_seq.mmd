@@ -1,0 +1,15 @@
+sequenceDiagram
+  actor K as 👦 Trình duyệt
+  participant D as product/detail.html
+  participant V as views.cart_add & cart_detail
+  participant C as store/cart.py (Cart)
+  participant S as 🍪 request.session['cart']
+  K->>D: Chọn Số lượng = 2 → bấm Thêm vào giỏ hàng
+  D->>V: POST /cart/add/1/ (quantity=2, update=False, csrf_token)
+  V->>V: CartAddProductForm(request.POST).is_valid() → True
+  V->>C: cart.add(product, quantity=2, update_quantity=False)
+  C->>S: Ghi {'1': {'quantity': 2, 'price': '249000.00'}}
+  C->>S: self.session.modified = True
+  V-->>K: HTTP 302 Redirect → /cart/
+  K->>V: GET /cart/ → cart_detail(request)
+  V-->>K: Hiển thị trang giỏ hàng với dữ liệu lưu trong Session (200 OK)

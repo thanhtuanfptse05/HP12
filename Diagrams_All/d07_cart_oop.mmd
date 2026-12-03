@@ -1,0 +1,11 @@
+flowchart TB
+    classDef sess fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef oop fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef cache fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    Sess[("🍪 request.session['cart'] (JSON thuần)<br/>{'1': {'quantity': 2, 'price': '249000.00'}}")]:::sess
+    Cart["🧱 Lớp Cart (store/cart.py)<br/>__init__(request)<br/>add(product, quantity, update_quantity)<br/>remove(product)<br/>__len__() → tổng số lượng<br/>get_total_price() → Decimal tổng tiền<br/>clear() → xóa sạch giỏ hàng"]:::oop
+    Iter["🔄 __iter__() + _cached_items<br/>Truy vấn Product từ DB, ghép price & total_price<br/>KHÔNG ghi object Product vào JSON Session"]:::cache
+
+    Sess <--> Cart
+    Cart --> Iter

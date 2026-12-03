@@ -1,0 +1,28 @@
+sequenceDiagram
+  actor K as 👦 Trình duyệt
+  participant U as store/urls.py
+  participant V as views.py
+  participant DB as 🗄️ Product & Category
+  participant T as product/list.html & detail.html
+
+  Note over K,T: Luồng 1: Lọc theo danh mục
+  K->>U: GET /robot-va-lap-rap/
+  U->>V: product_list(request, category_slug='robot-va-lap-rap')
+  V->>DB: get_object_or_404(Category, slug=category_slug)
+  V->>DB: products.filter(category=category)
+  DB-->>V: 3 sản phẩm thuộc Robot và lắp ráp
+  V->>T: Render list.html (tô sáng Sidebar danh mục đang chọn)
+  T-->>K: HTTP 200 OK
+
+  Note over K,T: Luồng 2: Xem chi tiết & Xử lý 404
+  K->>U: GET /1/robot-lap-rap-minibot/
+  U->>V: product_detail(request, id=1, slug='robot-lap-rap-minibot')
+  V->>DB: get_object_or_404(Product, id=1, slug=..., available=True)
+  alt Sai ID, sai Slug hoặc available=False
+    DB-->>V: Không tìm thấy bản ghi
+    V-->>K: Trả về HTTP 404 Not Found
+  else Hợp lệ
+    V->>DB: Query related_products (cùng danh mục, exclude id=1, [:4])
+    V->>T: Render detail.html bố cục 2 cột + Sản phẩm liên quan
+    T-->>K: HTTP 200 OK
+  end

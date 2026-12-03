@@ -1,0 +1,13 @@
+flowchart TD
+    classDef adm fill:#e8eaf6,stroke:#3f51b5,stroke-width:2px;
+    classDef cust fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef db fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+
+    subgraph Admin["DJANGO ADMIN (/admin/store/order/)"]
+        OA["OrderAdmin<br/>list_display: id, first_name, last_name, email, paid, created<br/>list_editable: paid"]:::adm
+        OII["OrderItemInline (TabularInline)<br/>Xem danh sách từng sản phẩm trong đơn"]:::adm
+        OA --> OII
+    end
+
+    OA -->|"Tick Paid = True → Save"| DB[("🗄️ Cập nhật Order.paid = True")]:::db
+    DB -->|"Khách truy cập /orders/ (@login_required)"| Hist["📦 Trang Lịch sử đơn hàng (history.html)<br/>Trạng thái đổi thành 'Đã xác nhận thanh toán'"]:::cust

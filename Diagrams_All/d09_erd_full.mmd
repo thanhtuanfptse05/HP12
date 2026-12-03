@@ -1,0 +1,46 @@
+erDiagram
+  CATEGORY ||--o{ PRODUCT : "chua (CASCADE)"
+  AUTH_USER ||--o{ ORDER : "nguoi_dat (SET_NULL)"
+  ORDER ||--o{ ORDER_ITEM : "items (CASCADE)"
+  PRODUCT ||--o{ ORDER_ITEM : "order_items (CASCADE)"
+
+  CATEGORY {
+    int id PK
+    string name
+    string slug UK
+  }
+  PRODUCT {
+    int id PK
+    int category_id FK
+    string name
+    string slug
+    decimal price
+    int stock
+    bool available
+  }
+  AUTH_USER {
+    int id PK
+    string username
+    string first_name
+    string last_name
+    string email
+  }
+  ORDER {
+    int id PK
+    int user_id FK
+    string first_name
+    string last_name
+    string email
+    string address
+    string postal_code
+    string city
+    datetime created
+    bool paid
+  }
+  ORDER_ITEM {
+    int id PK
+    int order_id FK
+    int product_id FK
+    decimal price
+    int quantity
+  }

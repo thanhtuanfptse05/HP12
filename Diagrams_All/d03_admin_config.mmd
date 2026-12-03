@@ -1,0 +1,19 @@
+flowchart TD
+    classDef admin fill:#e8eaf6,stroke:#3f51b5,stroke-width:2px;
+    classDef cfg fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef db fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    subgraph AdminSite["HOBBYBOX ADMINISTRATION (store/admin.py)"]
+        CA["CategoryAdmin<br/>list_display: name, slug<br/>prepopulated_fields: slug từ name"]:::admin
+        PA["ProductAdmin<br/>list_display: name, slug, price, stock, available"]:::admin
+    end
+
+    subgraph Features["CÔNG CỤ QUẢN LÝ NHANH"]
+        F1["list_filter: available, created, updated, category"]:::cfg
+        F2["list_editable: price, stock, available (sửa trực tiếp bảng)"]:::cfg
+        F3["prepopulated_fields: tự tạo slug không dấu khi gõ tên"]:::cfg
+    end
+
+    CA --> F3
+    PA --> F1 & F2 & F3
+    Features --> DB[("🗄️ db.sqlite3 + media/products/")]:::db

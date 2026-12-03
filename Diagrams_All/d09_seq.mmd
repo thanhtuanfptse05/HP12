@@ -1,0 +1,21 @@
+sequenceDiagram
+  actor K as 👦 Trình duyệt
+  participant V as views.order_create (GET)
+  participant C as Cart (Session)
+  participant F as OrderCreateForm (ModelForm)
+  participant T as order/create.html
+
+  K->>V: GET /order/create/ (bấm Tiến hành thanh toán)
+  V->>C: Kiểm tra giỏ hàng
+  alt Giỏ hàng trống
+    V-->>K: Redirect 302 → / (kèm thông báo nhắc chọn hàng)
+  else Có sản phẩm trong giỏ
+    V->>V: Kiểm tra request.user.is_authenticated ?
+    alt Đã đăng nhập
+      V->>F: OrderCreateForm(initial={first_name, last_name, email})
+    else Khách chưa đăng nhập
+      V->>F: OrderCreateForm() (Form trống)
+    end
+    V->>T: Truyền form + cart → Render trang Thanh toán 2 cột
+    T-->>K: Form giao hàng (trái) + Tóm tắt đơn VNĐ (phải)
+  end

@@ -1,0 +1,14 @@
+flowchart TD
+    classDef fixed fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef dyn fill:#fff3e0,stroke:#e65100,stroke-width:2px;
+    classDef err fill:#ffebee,stroke:#c62828,stroke-width:2px;
+
+    Req["🌐 Request URL gửi đến store/urls.py"] --> Check1{"1. Khớp route cố định trước?<br/>register/, login/, logout/, cart/,<br/>cart/add/id/, order/create/, orders/"}
+    Check1 -->|"Khớp"| FixedView["✅ Gọi đúng View tương ứng<br/>(login_view, cart_detail...)"]:::fixed
+    Check1 -->|"Không"| Check2{"2. Khớp path rỗng '' ?"}
+    Check2 -->|"Khớp"| HomeView["✅ product_list() - Tất cả sản phẩm"]:::fixed
+    Check2 -->|"Không"| Check3{"3. Khớp {int:id}/{slug:slug}/ ?"}
+    Check3 -->|"Khớp"| DetailView["🎯 product_detail(id, slug)<br/>+ related_products"]:::dyn
+    Check3 -->|"Không"| Check4{"4. Khớp {slug:category_slug}/ ?<br/>(PHẢI ĐẶT CUỐI CÙNG)"}
+    Check4 -->|"Khớp"| CatView["📂 product_list(category_slug)"]:::dyn
+    Check4 -->|"Không"| NotFound["❌ HTTP 404 Not Found"]:::err

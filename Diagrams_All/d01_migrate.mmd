@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor HS as 🧑‍🎓 Lập trình viên
+  participant M as store/models.py
+  participant MK as makemigrations
+  participant MG as store/migrations/0001_initial.py
+  participant MI as migrate
+  participant DB as 🗄️ db.sqlite3
+  HS->>M: Định nghĩa class Category và Product
+  HS->>MK: python manage.py makemigrations
+  MK->>M: So sánh models.py với trạng thái cũ
+  MK->>MG: Sinh bản vẽ tạo bảng Category & Product
+  HS->>MI: python manage.py migrate
+  MI->>MG: Đọc kịch bản migration 0001_initial
+  MI->>DB: Thực thi SQL CREATE TABLE store_category, store_product
+  DB-->>HS: Hoàn tất ✅ (Đã sẵn sàng lưu dữ liệu)
+  Note over HS,DB: Mỗi khi sửa cấu trúc Model (như Bài 9 thêm Order), luôn chạy lại makemigrations + migrate

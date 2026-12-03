@@ -1,0 +1,20 @@
+erDiagram
+  CATEGORY ||--o{ PRODUCT : "chua nhieu san pham (CASCADE)"
+  CATEGORY {
+    int id PK
+    string name "db_index=True"
+    string slug "unique=True"
+  }
+  PRODUCT {
+    int id PK
+    int category_id FK
+    string name "db_index=True"
+    string slug "db_index=True"
+    string image "upload_to products/Y/m/d"
+    text description
+    decimal price "max_digits=10, decimal_places=2"
+    int stock "PositiveIntegerField"
+    bool available "default=True"
+    datetime created
+    datetime updated
+  }

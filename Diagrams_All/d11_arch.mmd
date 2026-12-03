@@ -1,0 +1,29 @@
+flowchart TB
+  BR["💻 Trình duyệt Desktop"]
+  PH["📱 Trình duyệt Mobile"]
+  AD["🧑‍💼 Quản trị viên"]
+
+  URL["👮 store/urls.py + hobbybox/urls.py"]
+  VW["👨‍🍳 store/views.py<br/>product_list • product_detail • cart_* • order_* • auth"]
+  ADM["🛠️ store/admin.py<br/>CategoryAdmin • ProductAdmin • OrderAdmin + Inline"]
+
+  FM["📝 store/forms.py<br/>CartAddProductForm • OrderCreateForm"]
+  CT["🛒 store/cart.py + context_processors.py<br/>Session Cart OOP"]
+  AU["🛡️ django.contrib.auth + messages<br/>UserCreation • Authentication • @login_required"]
+  TP["🎨 templates + custom.css + Bootstrap 5.3.2<br/>Bộ lọc |vnd (store_extras.py)"]
+
+  MD["🧱 store/models.py<br/>Category • Product • Order • OrderItem"]
+  DB[("🗄️ db.sqlite3")]
+  ST["📦 WhiteNoiseMiddleware<br/>staticfiles/ + media/"]
+
+  BR --> URL
+  PH --> URL
+  AD --> ADM
+  URL --> VW
+  VW --> FM & CT & AU & TP
+  CT --> MD
+  FM --> MD
+  AU --> MD
+  ADM --> MD
+  MD --> DB
+  TP --> ST

@@ -1,0 +1,6 @@
+flowchart LR
+  K(["👦 Khách hàng<br/>(Trình duyệt)"]) -- "1. Mở trang<br/>(Request)" --> U["👮 store/urls.py<br/>Định tuyến đường dẫn"]
+  U -- "2. Điều phối" --> V["👨‍🍳 store/views.py<br/>Xử lý nghiệp vụ (VIEW)"]
+  V <-- "3. Truy vấn ORM" --> M[("🗄️ store/models.py<br/>Category & Product (MODEL)")]
+  V -- "4. Truyền context" --> T["🎨 store/templates/<br/>HTML + Bootstrap (TEMPLATE)"]
+  T -- "5. Trả giao diện<br/>(HTTP Response)" --> K

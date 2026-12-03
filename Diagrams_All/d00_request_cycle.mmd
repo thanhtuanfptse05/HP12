@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor K as 👦 Trình duyệt (Khách)
+  participant S as 🚪 runserver / WSGI
+  participant U as 👮 store/urls.py
+  participant V as 👨‍🍳 store/views.py
+  participant M as 🗄️ Models + SQLite
+  participant CP as 🛒 context_processors.cart
+  participant T as 🎨 Template HTML + CSS
+  K->>S: Request: GET /robot-va-lap-rap/
+  S->>U: Chuyển đường dẫn /robot-va-lap-rap/
+  U->>V: Khớp category_slug → gọi product_list()
+  V->>M: Truy vấn Category & Product(available=True)
+  M-->>V: Danh sách sản phẩm STEM
+  V->>CP: Tự động nạp biến cart từ request.session
+  CP-->>T: Cung cấp cart|length cho Navbar
+  V->>T: render(request, 'store/product/list.html', context)
+  T-->>V: Trang HTML hoàn chỉnh kèm giá VNĐ
+  V-->>K: Response: HTML (HTTP 200 OK)
+  Note over K,T: Chu trình Request → Response lặp lại ở mọi thao tác trên HobbyBox

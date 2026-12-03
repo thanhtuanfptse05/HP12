@@ -1,0 +1,17 @@
+flowchart TB
+    classDef nav fill:#e3f2fd,stroke:#1565c0,stroke-width:2px;
+    classDef msg fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+    classDef err fill:#ffebee,stroke:#c62828,stroke-width:2px;
+
+    subgraph Navbar["NAVBAR THÔNG MINH (base.html)"]
+        CartBadge["🛒 Giỏ hàng {{ cart|length }}"]:::nav
+        AuthCheck{"user.is_authenticated ?"}
+        AuthCheck -->|"True"| UserMenu["Chào, {{ user.username }} ▾<br/>• Lịch sử đơn hàng (/orders/)<br/>• Đăng xuất (/logout/)"]:::nav
+        AuthCheck -->|"False"| GuestMenu["• Đăng nhập (/login/)<br/>• Đăng ký (/register/)"]:::nav
+    end
+
+    subgraph Messages["HỆ THỐNG THÔNG BÁO (MESSAGE_TAGS)"]
+        MS["messages.success → alert-success (Xanh lá)"]:::msg
+        MI["messages.info → alert-info (Xanh dương)"]:::nav
+        ME["messages.error → alert-danger (Đỏ)"]:::err
+    end

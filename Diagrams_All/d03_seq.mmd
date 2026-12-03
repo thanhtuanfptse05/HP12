@@ -1,0 +1,18 @@
+sequenceDiagram
+  actor Q as 🧑‍💼 Quản trị viên
+  participant U as /admin/ (hobbybox/urls.py)
+  participant A as django.contrib.auth
+  participant PA as ProductAdmin (store/admin.py)
+  participant FS as 📁 media/products/2026/11/26/
+  participant DB as 🗄️ db.sqlite3
+  Q->>U: Mở http://127.0.0.1:8000/admin/
+  U->>A: Chưa đăng nhập?
+  A-->>Q: Trang đăng nhập HobbyBox Administration
+  Q->>A: Nhập admin / HobbyBox@2026
+  A-->>Q: Cấp Session đăng nhập thành công ✅
+  Q->>PA: Thêm sản phẩm & upload ảnh (Pillow ImageField)
+  PA->>FS: Lưu file ảnh gốc vào MEDIA_ROOT
+  PA->>DB: Lưu 3 danh mục & 11 sản phẩm mẫu
+  Q->>PA: Sửa nhanh price / stock / available rồi Save
+  PA->>DB: UPDATE store_product
+  Note over Q,DB: Dữ liệu ảnh phục vụ qua MEDIA_URL khi DEBUG=True

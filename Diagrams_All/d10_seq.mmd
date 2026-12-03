@@ -1,0 +1,25 @@
+sequenceDiagram
+  actor K as 👦 Trình duyệt
+  participant V as views.order_create (POST)
+  participant F as OrderCreateForm
+  participant DB as 🗄️ Order & OrderItem (SQLite)
+  participant C as 🛒 Cart (Session)
+  participant T as order/created.html
+
+  K->>V: POST /order/create/ (thông tin giao hàng + csrf_token)
+  V->>F: form = OrderCreateForm(request.POST)
+  V->>F: Kiểm tra form.is_valid()
+  alt Thông tin thiếu hoặc sai Email
+    F-->>V: False + danh sách lỗi từng trường
+    V-->>K: Hiển thị lại form + alert-danger (GIỮ NGUYÊN giỏ hàng)
+  else Dữ liệu hợp lệ
+    V->>DB: order = form.save(commit=False)
+    V->>V: Nếu đã login → gán order.user = request.user
+    V->>DB: order.save() → sinh order.id (ID = 1)
+    loop Duyệt từng item trong cart
+      V->>DB: OrderItem.objects.create(order, product, price, quantity)
+    end
+    V->>C: cart.clear() → Xóa sạch session['cart']
+    V->>T: render(request, 'store/order/created.html', {'order': order})
+    T-->>K: Trang Cảm ơn mã đơn 1 + Badge Giỏ hàng về 0
+  end

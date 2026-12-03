@@ -1,0 +1,13 @@
+sequenceDiagram
+  actor K as 👦 Trình duyệt
+  participant U as store/urls.py
+  participant V as views.product_list
+  participant DB as 🗄️ Category & Product
+  participant T as product/list.html + store_extras
+  K->>U: GET / (Trang chủ HobbyBox)
+  U->>V: Khớp path('') → product_list(request)
+  V->>DB: Category.objects.all()<br/>Product.objects.filter(available=True).order_by('id')
+  DB-->>V: 3 danh mục + 10 sản phẩm đang bán (ẩn available=False)
+  V->>T: render(request, 'store/product/list.html', context)
+  T->>T: Dùng filter vnd (249000 → 249.000 VNĐ)<br/>Sản phẩm chưa có ảnh → dùng static/images/no_image.png
+  T-->>K: Trang chủ HobbyBox hoàn chỉnh (200 OK)

@@ -1,0 +1,13 @@
+sequenceDiagram
+  actor K as 👦 Trình duyệt
+  participant M as SessionMiddleware + Auth
+  participant V as views.py (bất kỳ trang nào)
+  participant CP as store.context_processors.cart
+  participant T as base.html (Navbar + messages)
+  K->>M: Request mang cookie sessionid
+  M->>V: Chuyển request (+ request.user, request.session)
+  V->>T: Gọi render(request, template, context)
+  T->>CP: Django tự chạy context processor cart(request)
+  CP-->>T: Trả {'cart': Cart(request)}
+  T->>T: Điền {{ cart|length }} vào badge Giỏ hàng<br/>Kiểm tra {% if user.is_authenticated %}<br/>Hiển thị {% if messages %} nếu có
+  T-->>K: HTML hoàn chỉnh đồng bộ trên mọi trang (200 OK)

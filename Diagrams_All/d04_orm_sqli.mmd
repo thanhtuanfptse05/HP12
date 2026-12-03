@@ -1,0 +1,10 @@
+flowchart TB
+    classDef bad fill:#ffebee,stroke:#c62828,stroke-width:2px;
+    classDef good fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px;
+
+    Input["📥 Đầu vào người dùng: ' OR '1'='1"]
+    Input --> BadWay["❌ Ghép chuỗi SQL thủ công<br/>SELECT * FROM store_product WHERE name = '' OR '1'='1'"]:::bad
+    BadWay --> BadOut["⚠️ Bị tấn công SQL Injection<br/>Lộ hoặc sai lệch dữ liệu DB"]:::bad
+
+    Input --> GoodWay["✅ Dùng Django ORM (store/views.py)<br/>Product.objects.filter(available=True, name=input)"]:::good
+    GoodWay --> GoodOut["🛡️ Tự động tham số hóa (Parameterized Query)<br/>Tìm đúng chuỗi ký tự → Trả về 0 bản ghi, DB an toàn"]:::good
